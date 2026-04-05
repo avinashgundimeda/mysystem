@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Information</title>
+    <link rel="stylesheet" href="../styles/info.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <h2 class="sidebar-title">System Monitor</h2>
+            <a class="side-link active" href="../index.html">System Information</a>
+            <a class="side-link" href="monitor.html">Monitor</a>
+        </aside>
+
+        <main class="page">
+            <header class="hero">
+                <div>
+                    <p class="eyebrow">System overview</p>
+                    <h1>System Information</h1>
+                    <p class="subhead">A compact live summary of the current machine.</p>
+                </div>
+                <button class="status-pill theme-toggle" id="theme-toggle" type="button">Dark Theme</button>
+            </header>
+
+            <section class="summary-grid">
+                <article class="summary-card featured">
+                    <span class="label">Host name</span>
+                    <strong id="hostname"></strong>
+                </article>
+                <article class="summary-card">
+                    <span class="label">Platform</span>
+                    <strong id="platform"></strong>
+                </article>
+                <article class="summary-card">
+                    <span class="label">OS release</span>
+                    <strong id="version"></strong>
+                </article>
+                <article class="summary-card">
+                    <span class="label">CPU</span>
+                    <strong id="cpu-brand"></strong>
+                    <p><span id="cpu-cores"></span> · <span id="cpu-physical-cores"></span></p>
+                    <p>Speed: <span id="cpu-speed"></span> · Load: <span id="cpu-load">0%</span></p>
+                </article>
+                <article class="summary-card">
+                    <span class="label">Memory used</span>
+                    <strong id="mem-used"></strong>
+                    <p>Total: <span id="mem-total"></span> · Free: <span id="mem-free"></span></p>
+                    <p>Swap: <span id="swap-used"></span> / <span id="swap-total"></span></p>
+                </article>
+                <article class="summary-card">
+                    <span class="label">Battery</span>
+                    <strong id="battery-percent"></strong>
+                    <p id="battery-status"></p>
+                </article>
+            </section>
+
+            <section class="details-grid">
+                <article class="panel">
+                    <h2>Device</h2>
+                    <p>Manufacturer: <span id="manufacturer"></span></p>
+                    <p>Model: <span id="model"></span></p>
+                </article>
+
+                <article class="panel">
+                    <h2>Graphics</h2>
+                    <p>GPU: <span id="gpu-model"></span></p>
+                    <p>Resolution: <span id="gpu-res"></span></p>
+                </article>
+
+                <article class="panel">
+                    <h2>WiFi</h2>
+                    <p>Connected SSID: <span id="wifi-name"></span></p>
+                    <p>Signal: <span id="wifi-signal"></span></p>
+                    <p>Networks found: <span id="wifi-count">0</span></p>
+                </article>
+
+                <article class="panel">
+                    <h2>OS Info</h2>
+                    <p>Distro: <span id="os-distro"></span></p>
+                    <p>Build: <span id="os-build"></span></p>
+                    <p>Kernel: <span id="os-kernel"></span></p>
+                    <p>Architecture: <span id="os-arch"></span></p>
+                    <p>Uptime: <span id="uptime"></span></p>
+                </article>
+
+                <article class="panel">
+                    <h2>Network</h2>
+                    <p>Interface: <span id="net-iface"></span></p>
+                    <p>IP Address: <span id="net-ip"></span></p>
+                    <p>IPv6: <span id="net-ipv6"></span></p>
+                    <p>MAC: <span id="net-mac"></span></p>
+                    <p>Speed: <span id="net-speed"></span></p>
+                </article>
+
+                <article class="panel">
+                    <h2>Storage</h2>
+                    <p>Mount: <span id="disk-mount"></span></p>
+                    <p>Total: <span id="disk-total"></span></p>
+                    <p>Used: <span id="disk-used"></span> (<span id="disk-percent">0%</span>)</p>
+                    <p>Free: <span id="disk-free"></span></p>
+                </article>
+
+                <article class="panel">
+                    <h2>CPU Details</h2>
+                    <p>Cache L2: <span id="cpu-cache-l2"></span></p>
+                    <p>Cache L3: <span id="cpu-cache-l3"></span></p>
+                    <p>Temperature: <span id="cpu-temperature"></span></p>
+                    <p>Voltage: <span id="cpu-voltage"></span></p>
+                    <p>Max Speed: <span id="cpu-max-speed"></span></p>
+                </article>
+
+                <article class="panel">
+                    <h2>Memory Details</h2>
+                    <p>Type: <span id="mem-type"></span></p>
+                    <p>Speed: <span id="mem-speed"></span></p>
+                    <p>Manufacturer: <span id="mem-manufacturer"></span></p>
+                    <p>Layout: <span id="mem-layout"></span></p>
+                </article>
+
+                <article class="panel">
+                    <h2>System Stats</h2>
+                    <p>Processes: <span id="process-count"></span></p>
+                    <p>Threads: <span id="thread-count"></span></p>
+                    <p>Boot Time: <span id="boot-time"></span></p>
+                </article>
+
+                <article class="panel">
+                    <h2>Display Information</h2>
+                    <p>Displays: <span id="display-count">0</span></p>
+                    <p>Primary: <span id="display-primary"></span></p>
+                    <p>Refresh Rate: <span id="display-refresh"></span></p>
+                </article>
+
+                <article class="panel">
+                    <h2>IPC & System Resources</h2>
+                    <p>Open Files: <span id="open-files"></span></p>
+                    <p>Network Connections: <span id="net-connections"></span></p>
+                    <p>Socket Count: <span id="socket-count"></span></p>
+                </article>
+
+                <article class="panel">
+                    <h2>USB Devices</h2>
+                    <ul id="usb-list"></ul>
+                </article>
+            </section>
+        </main>
+    </div>
+
+    <script src="../renderer.js"></script>
+</body>
+</html>

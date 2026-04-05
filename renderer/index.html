@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MySystem</title>
+  <link rel="stylesheet" href="styles/info.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h2 class="sidebar-title">System Monitor</h2>
+      <a class="side-link active" href="index.html">System Information</a>
+      <a class="side-link" href="pages/monitor.html">Monitor</a>
+      <a class="side-link" href="pages/wifi.html">WiFi</a>
+    </aside>
+
+    <main class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">System overview</p>
+          <h1>System Information</h1>
+          <p class="subhead">A compact live summary of the current machine.</p>
+        </div>
+        <button class="status-pill theme-toggle" id="theme-toggle" type="button">Dark Theme</button>
+      </header>
+
+      <section class="summary-grid">
+        <article class="summary-card featured">
+          <span class="label">Host name</span>
+          <strong id="hostname">Loading...</strong>
+        </article>
+        <article class="summary-card">
+          <span class="label">Platform</span>
+          <strong id="platform">Loading...</strong>
+        </article>
+        <article class="summary-card">
+          <span class="label">OS release</span>
+          <strong id="version">Loading...</strong>
+        </article>
+        <article class="summary-card">
+          <span class="label">CPU</span>
+          <strong id="cpu-brand">Loading...</strong>
+          <p><span id="cpu-cores">Loading...</span> · <span id="cpu-physical-cores">Loading...</span></p>
+          <p>Speed: <span id="cpu-speed">Loading...</span> · Load: <span id="cpu-load">0%</span></p>
+        </article>
+        <article class="summary-card">
+          <span class="label">Memory used</span>
+          <strong id="mem-used">Loading...</strong>
+          <p>Total: <span id="mem-total">Loading...</span> · Free: <span id="mem-free">Loading...</span></p>
+          <p>Swap: <span id="swap-used">Loading...</span> / <span id="swap-total">Loading...</span></p>
+        </article>
+        <article class="summary-card">
+          <span class="label">Battery</span>
+          <strong id="battery-percent">Loading...</strong>
+          <p id="battery-status">Loading...</p>
+        </article>
+      </section>
+
+      <section class="details-grid">
+        <article class="panel">
+          <h2>Device</h2>
+          <p>Manufacturer: <span id="manufacturer">Loading...</span></p>
+          <p>Model: <span id="model">Loading...</span></p>
+        </article>
+
+        <article class="panel">
+          <h2>Graphics</h2>
+          <p>GPU: <span id="gpu-model">Loading...</span></p>
+          <p>Resolution: <span id="gpu-res">Loading...</span></p>
+        </article>
+
+        <article class="panel">
+          <h2>WiFi</h2>
+          <p>Connected SSID: <span id="wifi-name">Loading...</span></p>
+          <p>Signal: <span id="wifi-signal">Loading...</span></p>
+          <p>Networks found: <span id="wifi-count">0</span></p>
+        </article>
+
+        <article class="panel">
+          <h2>OS Info</h2>
+          <p>Distro: <span id="os-distro">Loading...</span></p>
+          <p>Build: <span id="os-build">Loading...</span></p>
+          <p>Kernel: <span id="os-kernel">Loading...</span></p>
+          <p>Architecture: <span id="os-arch">Loading...</span></p>
+          <p>Uptime: <span id="uptime">Loading...</span></p>
+        </article>
+
+        <article class="panel">
+          <h2>Network</h2>
+          <p>Interface: <span id="net-iface">Loading...</span></p>
+          <p>IP Address: <span id="net-ip">Loading...</span></p>
+          <p>IPv6: <span id="net-ipv6">Loading...</span></p>
+          <p>MAC: <span id="net-mac">Loading...</span></p>
+          <p>Speed: <span id="net-speed">Loading...</span></p>
+        </article>
+
+        <article class="panel">
+          <h2>Storage</h2>
+          <p>Mount: <span id="disk-mount">Loading...</span></p>
+          <p>Total: <span id="disk-total">Loading...</span></p>
+          <p>Used: <span id="disk-used">Loading...</span> (<span id="disk-percent">0%</span>)</p>
+          <p>Free: <span id="disk-free">Loading...</span></p>
+        </article>
+
+        <article class="panel">
+          <h2>USB Devices</h2>
+          <ul id="usb-list"></ul>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

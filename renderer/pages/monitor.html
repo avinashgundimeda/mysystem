@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Monitor</title>
+	<link rel="stylesheet" href="../styles/monitor.css">
+</head>
+<body>
+	<div class="layout">
+		<aside class="sidebar">
+			<h2 class="sidebar-title">System Monitor</h2>
+			<a class="side-link" href="../index.html">System Information</a>
+			<a class="side-link active" href="monitor.html">Monitor</a>
+			<a class="side-link" href="wifi.html">WiFi</a>
+		</aside>
+
+		<main class="page">
+			<header class="hero">
+				<div>
+					<p class="eyebrow">Realtime monitor</p>
+					<h1>Monitor Page</h1>
+					<p class="subhead">Usage trends updated every second.</p>
+				</div>
+				<button class="status-pill theme-toggle" id="theme-toggle" type="button">Dark Theme</button>
+			</header>
+
+			<section class="graphs-grid">
+				<article class="graph-card">
+					<div class="graph-head">
+						<h2>Processor Usage</h2>
+						<strong id="cpu-value">0%</strong>
+					</div>
+					<p id="cpu-name" style="font-size: 0.85em; color: var(--text-secondary); margin: 4px 0;">Loading...</p>
+					<canvas id="cpu-chart" width="540" height="170"></canvas>
+				</article>
+
+				<article class="graph-card">
+					<div class="graph-head">
+						<h2>Memory Usage</h2>
+						<strong id="memory-value">0%</strong>
+					</div>
+					<p id="memory-info" style="font-size: 0.85em; color: var(--text-secondary); margin: 4px 0;">Loading...</p>
+					<canvas id="memory-chart" width="540" height="170"></canvas>
+				</article>
+
+				<article class="graph-card">
+					<div class="graph-head">
+						<h2>WiFi Signal</h2>
+						<strong id="wifi-value">0%</strong>
+					</div>
+					<canvas id="wifi-chart" width="540" height="170"></canvas>
+				</article>
+
+				<article class="graph-card">
+					<div class="graph-head">
+						<h2>GPU Usage</h2>
+						<strong id="gpu-value">0%</strong>
+					</div>
+					<p id="gpu-name" style="font-size: 0.85em; color: var(--text-secondary); margin: 4px 0;">Loading...</p>
+					<canvas id="gpu-chart" width="540" height="170"></canvas>
+				</article>
+
+				<article class="graph-card">
+					<div class="graph-head">
+						<h2>CPU Temperature</h2>
+						<strong id="cpu-temp-value">0°C</strong>
+					</div>
+					<canvas id="cpu-temp-chart" width="540" height="170"></canvas>
+				</article>
+
+				<article class="graph-card">
+					<div class="graph-head">
+						<h2>GPU Temperature</h2>
+						<strong id="gpu-temp-value">0°C</strong>
+					</div>
+					<canvas id="gpu-temp-chart" width="540" height="170"></canvas>
+				</article>
+
+				<article class="graph-card">
+					<div class="graph-head">
+						<h2>GPU1 Usage</h2>
+						<strong id="gpu1-value">0%</strong>
+					</div>
+					<p id="gpu1-name" style="font-size: 0.85em; color: var(--text-secondary); margin: 4px 0;">Loading...</p>
+					<canvas id="gpu1-chart" width="540" height="170"></canvas>
+				</article>
+			</section>
+		</main>
+	</div>
+
+	<script src="../monitor.js"></script>
+</body>
+</html>

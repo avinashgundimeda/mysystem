@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>WiFi</title>
+	<link rel="stylesheet" href="../styles/info.css">
+</head>
+<body>
+	<div class="layout">
+		<aside class="sidebar">
+			<h2 class="sidebar-title">System Monitor</h2>
+			<a class="side-link" href="../index.html">System Information</a>
+			<a class="side-link" href="monitor.html">Monitor</a>
+			<a class="side-link active" href="wifi.html">WiFi</a>
+		</aside>
+
+		<main class="page">
+			<header class="hero">
+				<div>
+					<p class="eyebrow">Network monitoring</p>
+					<h1>WiFi Networks</h1>
+					<p class="subhead">Real-time WiFi connection status and signal analysis.</p>
+				</div>
+				<button class="status-pill theme-toggle" id="theme-toggle" type="button">Dark Theme</button>
+			</header>
+
+			<section class="graphs-grid">
+				<article class="graph-card">
+					<div class="graph-head">
+						<h2>WiFi Signal Strength</h2>
+						<strong id="wifi-signal-value">0%</strong>
+					</div>
+					<canvas id="wifi-signal-chart" width="540" height="170"></canvas>
+				</article>
+
+				<article class="graph-card">
+					<div class="graph-head">
+						<h2>WiFi Connection Quality</h2>
+						<strong id="wifi-quality-value">0%</strong>
+					</div>
+					<canvas id="wifi-quality-chart" width="540" height="170"></canvas>
+				</article>
+			</section>
+
+			<section class="details-grid">
+				<article class="panel">
+					<h2>Current Connection</h2>
+					<p>Connected SSID: <span id="wifi-name">Loading...</span></p>
+					<p>Signal Strength: <span id="wifi-signal">Loading...</span></p>
+					<p>MAC Address: <span id="wifi-mac">Loading...</span></p>
+					<p>IP Address: <span id="wifi-ip">Loading...</span></p>
+				</article>
+			</section>
+		</main>
+	</div>
+
+	<script src="../wifi.js"></script>
+</body>
+</html>
